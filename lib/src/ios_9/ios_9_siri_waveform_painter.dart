@@ -2,10 +2,11 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../custom_frame_painter.dart';
 import '../models/siri_waveform_controller.dart';
 
 /// A custom painter responsible for rendering an *iOS 9 Siri-style* waveform.
-class IOS9SiriWaveformPainter extends CustomPainter {
+class IOS9SiriWaveformPainter extends CustomPainter with CustomFramePainter {
   /// Creates an instance of [IOS9SiriWaveformPainter].
   ///
   /// The [animationController] is used to synchronize the animation of the
@@ -122,7 +123,12 @@ class IOS9SiriWaveformPainter extends CustomPainter {
       width * ((i + _graphX) / (_graphX * 2));
 
   @override
-  void paint(Canvas canvas, Size size) {
+  void paintFrame(Canvas canvas, Size size, double deltaTime) {
+    // frameTime normalized to 60 FPS
+    final frameRatio = deltaTime / kRefFrameTime;
+
+    // print('frameTime: $frameTime, frameRatio: $frameRatio');
+
     final Size(:height, :width) = size;
     final maxHeight = height / 2;
 
@@ -151,7 +157,10 @@ class IOS9SiriWaveformPainter extends CustomPainter {
         );
         wave.phases[ci] =
             (wave.phases[ci] +
-                controller.speed * wave.speeds[ci] * _speedFactor) %
+                controller.speed *
+                    wave.speeds[ci] *
+                    _speedFactor *
+                    frameRatio) %
             (2 * math.pi);
       }
 

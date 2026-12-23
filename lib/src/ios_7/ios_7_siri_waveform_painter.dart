@@ -4,10 +4,11 @@ import 'dart:typed_data';
 import 'package:flutter/animation.dart' show AnimationController;
 import 'package:flutter/rendering.dart';
 
+import '../custom_frame_painter.dart';
 import '../models/siri_waveform_controller.dart';
 
 /// A custom painter responsible for rendering an *iOS 7 Siri-style* waveform.
-class IOS7SiriWaveformPainter extends CustomPainter {
+class IOS7SiriWaveformPainter extends CustomPainter with CustomFramePainter {
   /// Creates an instance of [IOS7SiriWaveformPainter].
   ///
   /// The [animationController] is used to synchronize the animation of the
@@ -79,7 +80,10 @@ class IOS7SiriWaveformPainter extends CustomPainter {
   }
 
   @override
-  void paint(Canvas canvas, Size size) {
+  void paintFrame(Canvas canvas, Size size, double deltaTime) {
+    // frameTime normalized to 60 FPS
+    final frameRatio = deltaTime / kRefFrameTime;
+
     final Size(:height, :width) = size;
     final maxHeight = height * .5;
     final baseY = maxHeight;
@@ -128,7 +132,7 @@ class IOS7SiriWaveformPainter extends CustomPainter {
       canvas.drawPath(path, _paintFor(c, curve.opacity, color));
     }
 
-    _phase += (math.pi / 2) * speed;
+    _phase += (math.pi / 2) * speed * frameRatio;
     if (_phase > math.pi * 2) _phase -= math.pi * 2;
   }
 
