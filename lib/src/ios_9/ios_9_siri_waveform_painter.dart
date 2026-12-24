@@ -127,8 +127,6 @@ class IOS9SiriWaveformPainter extends CustomPainter with CustomFramePainter {
     // frameTime normalized to 60 FPS
     final frameRatio = deltaTime / kRefFrameTime;
 
-    // print('frameTime: $frameTime, frameRatio: $frameRatio');
-
     final Size(:height, :width) = size;
     final maxHeight = height / 2;
 
