@@ -4,7 +4,7 @@
 # This file should be version controlled and should not be manually edited.
 
 version:
-  revision: "53bfd6d932c3332f20cb3f65ff2826c71537a312"
+  revision: "9c60f455ea9ddf23331bf9bca6347257f940c538"
   channel: "master"
 
 project_type: app
@@ -13,17 +13,17 @@ project_type: app
 migration:
   platforms:
     - platform: root
-      create_revision: 53bfd6d932c3332f20cb3f65ff2826c71537a312
-      base_revision: 53bfd6d932c3332f20cb3f65ff2826c71537a312
+      create_revision: 9c60f455ea9ddf23331bf9bca6347257f940c538
+      base_revision: 9c60f455ea9ddf23331bf9bca6347257f940c538
     - platform: android
-      create_revision: 53bfd6d932c3332f20cb3f65ff2826c71537a312
-      base_revision: 53bfd6d932c3332f20cb3f65ff2826c71537a312
+      create_revision: 9c60f455ea9ddf23331bf9bca6347257f940c538
+      base_revision: 9c60f455ea9ddf23331bf9bca6347257f940c538
     - platform: ios
-      create_revision: 53bfd6d932c3332f20cb3f65ff2826c71537a312
-      base_revision: 53bfd6d932c3332f20cb3f65ff2826c71537a312
+      create_revision: 9c60f455ea9ddf23331bf9bca6347257f940c538
+      base_revision: 9c60f455ea9ddf23331bf9bca6347257f940c538
     - platform: web
-      create_revision: 53bfd6d932c3332f20cb3f65ff2826c71537a312
-      base_revision: 53bfd6d932c3332f20cb3f65ff2826c71537a312
+      create_revision: 9c60f455ea9ddf23331bf9bca6347257f940c538
+      base_revision: 9c60f455ea9ddf23331bf9bca6347257f940c538
 
   # User provided section
 
