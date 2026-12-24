@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' show Color, Colors;
+import 'package:material_ui/material_ui.dart' show Color, Colors;
 
 /// A base class for controllers used to manage *Siri-style* waveforms.
 ///
