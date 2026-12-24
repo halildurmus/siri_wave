@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.3.2] - 2026-12-24
+
+### 🐛 Bug Fixes
+
+- Implement variable frametime for Siri Waveforms by @kerberjg in [#46](https://github.com/halildurmus/siri_wave/pull/46)
+
+### New Contributors ❤️
+
+- @kerberjg made their first contribution in [#46](https://github.com/halildurmus/siri_wave/pull/46)
+
+[2.3.2]: https://github.com/halildurmus/siri_wave/compare/siri_wave-v2.3.1..siri_wave-v2.3.2
+
 ## [2.3.1] - 2026-02-24
 
 ### 📦 Dependencies
