@@ -12,8 +12,6 @@ jobs:
     name: Publish to pub.dev
     permissions:
       id-token: write
-      pull-requests: write
-    uses: dart-lang/ecosystem/.github/workflows/publish.yaml@main
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@cee4e449d4fea02e63936d7de06aebedcd436e91
     with:
       use-flutter: true
-      write-comments: false
